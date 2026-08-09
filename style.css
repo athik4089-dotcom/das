@@ -1,0 +1,529 @@
+:root {
+    --red-main: #e60012;
+    --red-dark: #8b0000;
+    --red-deep: #4d0005;
+
+    --blue-main: #087cff;
+    --blue-dark: #003b91;
+
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.12);
+    --border: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================
+   MAIN RED BACKGROUND
+========================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: "Poppins", sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(circle at 15% 10%,
+            rgba(255, 255, 255, 0.18),
+            transparent 22%),
+
+        radial-gradient(circle at 90% 80%,
+            rgba(255, 80, 80, 0.25),
+            transparent 25%),
+
+        linear-gradient(135deg,
+            #ff1a2e 0%,
+            #e60012 35%,
+            #a9000b 70%,
+            #5c0005 100%);
+
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+
+    transition:
+        background 0.8s ease;
+}
+
+
+/* =========================
+   RED ANIMATED BACKGROUND
+========================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    top: -200px;
+    right: -150px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    filter: blur(10px);
+
+    animation:
+        floatingRed 8s ease-in-out infinite;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    bottom: -150px;
+    left: -100px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 80, 80, 0.15);
+
+    filter: blur(15px);
+
+    animation:
+        floatingRed2 10s ease-in-out infinite;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+@keyframes floatingRed {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-40px, 50px);
+    }
+}
+
+
+@keyframes floatingRed2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(60px, -40px);
+    }
+}
+
+
+/* =========================
+   MEDICINE MODE = BLUE
+========================= */
+
+body.medicine-mode {
+
+    background:
+        radial-gradient(circle at 15% 10%,
+            rgba(255, 255, 255, 0.18),
+            transparent 22%),
+
+        radial-gradient(circle at 90% 80%,
+            rgba(60, 160, 255, 0.25),
+            transparent 25%),
+
+        linear-gradient(135deg,
+            #1597ff 0%,
+            #087cff 35%,
+            #0752b8 70%,
+            #002b6b 100%);
+}
+
+
+/* =========================
+   GLASS CARDS
+========================= */
+
+.glass-section,
+.stat-card,
+.hospital-card,
+.destination-panel {
+
+    background:
+        rgba(120, 0, 5, 0.35);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 20px 50px rgba(60, 0, 0, 0.3);
+}
+
+
+/* Blue glass cards */
+
+body.medicine-mode .glass-section,
+
+body.medicine-mode .stat-card,
+
+body.medicine-mode .hospital-card,
+
+body.medicine-mode .destination-panel {
+
+    background:
+        rgba(0, 50, 130, 0.35);
+
+    box-shadow:
+        0 20px 50px rgba(0, 30, 100, 0.35);
+}
+
+
+/* =========================
+   RED BUTTON
+========================= */
+
+.primary-btn {
+
+    border: none;
+
+    padding: 15px 25px;
+
+    border-radius: 14px;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(135deg,
+            #ff5965,
+            #d90012);
+
+    box-shadow:
+        0 12px 30px rgba(100, 0, 0, 0.4);
+
+    transition:
+        .3s;
+}
+
+
+.primary-btn:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 18px 35px rgba(80, 0, 0, 0.5);
+}
+
+
+/* =========================
+   HOSPITAL DESTINATION
+========================= */
+
+.destination-btn {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(135deg,
+            #ff3d4d,
+            #b5000c);
+
+    box-shadow:
+        0 8px 20px rgba(100, 0, 0, 0.35);
+
+    transition:
+        .3s;
+}
+
+
+.destination-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        linear-gradient(135deg,
+            #ff6672,
+            #d90012);
+}
+
+
+/* =========================
+   GPS BUTTON
+========================= */
+
+.gps-btn {
+
+    padding: 14px 22px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #c4000e;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+
+.gps-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================
+   HOSPITAL CARDS
+========================= */
+
+.hospital-card {
+
+    border-radius: 22px;
+
+    padding: 22px;
+
+    transition:
+        transform .3s,
+        background .3s;
+}
+
+
+.hospital-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    background:
+        rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-group input,
+.input-group select {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.3);
+
+    outline: none;
+
+    color: white;
+
+    background:
+        rgba(80, 0, 5, 0.35);
+
+    font-family: inherit;
+}
+
+
+.input-group input:focus,
+.input-group select:focus {
+
+    border-color:
+        #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+
+/* Dropdown options */
+
+.input-group select option {
+
+    color: #222;
+
+    background: white;
+}
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+.whatsapp-card {
+
+    background:
+        linear-gradient(135deg,
+            #25d366,
+            #128c7e);
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-tag {
+
+    color:
+        #ffcccc;
+
+    letter-spacing:
+        2px;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+}
+
+
+.section-heading h3 {
+
+    color: white;
+
+    font-size:
+        28px;
+}
+
+
+.section-heading p {
+
+    color:
+        rgba(255, 255, 255, 0.75);
+}
+
+
+/* =========================
+   TOKEN RESULT
+========================= */
+
+.result-card {
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(0, 255, 120, 0.2),
+            rgba(0, 180, 100, 0.08));
+
+    border:
+        1px solid rgba(100, 255, 170, 0.4);
+}
+
+
+.token-number {
+
+    font-size:
+        55px;
+
+    font-weight:
+        800;
+
+    color:
+        #8affbd;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 600px) {
+
+    body {
+
+        background:
+            linear-gradient(160deg,
+                #ff1a2e,
+                #c9000d 45%,
+                #680006);
+
+        background-attachment:
+            fixed;
+    }
+
+    body.medicine-mode {
+
+        background:
+            linear-gradient(160deg,
+                #1597ff,
+                #0759c7 45%,
+                #002d70);
+    }
+}
